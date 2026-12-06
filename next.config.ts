@@ -17,6 +17,10 @@ const noStore = { key: "Cache-Control", value: "no-store, max-age=0" };
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  experimental: {
+    // Stops the dev server from writing a large cache to disk, which stalls slow disks.
+    turbopackFileSystemCacheForDev: false,
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
