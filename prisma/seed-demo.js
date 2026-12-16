@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports */
 // Demo data for local testing only. Run: node prisma/seed-demo.js
 const { PrismaClient } = require("@prisma/client");
 const bcrypt = require("bcryptjs");

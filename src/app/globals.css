@@ -1,26 +1,65 @@
 @import "tailwindcss";
 
+/* ---------- Colour themes ----------
+   The whole app reads these variables, so switching theme changes them all at once. */
+:root {
+  color-scheme: light;
+  --canvas: #f4f5f2;
+  --surface: #ffffff;
+  --ink: #14211f;
+  --muted: #5b6966;
+  --line: #dce1dc;
+  --brand: #0e4f4a;
+  --brand-strong: #0a3a36;
+  --brand-soft: #e3f0ee;
+  --brand-ink: #0e4f4a; /* brand colour used for text */
+  --accent: #e9a23b;
+  --income: #177049;
+  --income-soft: #e2f3ea;
+  --expense: #be3d2a;
+  --expense-soft: #fbe9e5;
+  --warn: #8f560a;
+  --warn-soft: #fcf3df;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #0c1211;
+  --surface: #141c1b;
+  --ink: #e6eeec;
+  --muted: #9db0ab;
+  --line: #263230;
+  --brand: #1b7a70;
+  --brand-strong: #15665d;
+  --brand-soft: #12302c;
+  --brand-ink: #6bd3c6;
+  --accent: #e9a23b;
+  --income: #4cc88f;
+  --income-soft: #12342a;
+  --expense: #ff8f7a;
+  --expense-soft: #3b1e19;
+  --warn: #e3ac52;
+  --warn-soft: #382b12;
+}
+
 @theme inline {
-  /* Surfaces and text */
-  --color-canvas: #f4f5f2;
-  --color-surface: #ffffff;
-  --color-ink: #14211f;
-  --color-muted: #5b6966;
-  --color-line: #dce1dc;
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
 
-  /* Brand */
-  --color-brand: #0e4f4a;
-  --color-brand-strong: #0a3a36;
-  --color-brand-soft: #e3f0ee;
-  --color-accent: #e9a23b;
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-accent: var(--accent);
 
-  /* Money meaning */
-  --color-income: #1b7f55;
-  --color-income-soft: #e2f3ea;
-  --color-expense: #be3d2a;
-  --color-expense-soft: #fbe9e5;
-  --color-warn: #a86b12;
-  --color-warn-soft: #fcf3df;
+  --color-income: var(--income);
+  --color-income-soft: var(--income-soft);
+  --color-expense: var(--expense);
+  --color-expense-soft: var(--expense-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
 
   --font-sans: "Figtree Variable", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
   --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
@@ -134,4 +173,28 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ---------- Dark mode adjustments (these win over the utility classes) ---------- */
+/* Brand colour used as text needs a lighter shade on a dark background */
+:root[data-theme="dark"] .text-brand {
+  color: var(--brand-ink);
+}
+/* The dim overlay behind dialogs must stay dark, not turn light */
+:root[data-theme="dark"] .bg-ink\/50 {
+  background-color: rgb(0 0 0 / 0.65);
+}
+/* The sign-in panel is a little deeper so its small text stays readable */
+:root[data-theme="dark"] .ledger-paper.bg-brand {
+  background-color: #0f3a36;
+}
+:root[data-theme="dark"] ::selection {
+  background: rgb(107 211 198 / 0.3);
+}
+/* Category colours you picked: lift dark ones so they stay visible on a dark card */
+:root[data-theme="dark"] span[style*="background"],
+:root[data-theme="dark"] div[style*="background"],
+:root[data-theme="dark"] svg [stroke^="#"],
+:root[data-theme="dark"] svg [fill^="#"] {
+  filter: brightness(1.3);
 }

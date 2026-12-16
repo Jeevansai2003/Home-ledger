@@ -1,4 +1,5 @@
 import Logo from "./Logo";
+import ThemeToggle from "./ThemeToggle";
 
 export default function AuthShell({
   title,
@@ -26,7 +27,10 @@ export default function AuthShell({
         <p className="text-sm text-white/60">Built for families, not accountants.</p>
       </aside>
 
-      <section className="flex items-center justify-center px-5 py-10">
+      <section className="relative flex items-center justify-center px-5 py-10">
+        <div className="absolute right-4 top-4">
+          <ThemeToggle compact />
+        </div>
         <div className="w-full max-w-sm">
           <div className="mb-8 lg:hidden">
             <Logo />

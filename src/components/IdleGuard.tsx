@@ -7,8 +7,8 @@ const STORAGE_KEY = "hl:last-activity"; // shared by all open tabs
 const EVENTS = ["mousedown", "mousemove", "keydown", "scroll", "touchstart", "click"] as const;
 
 export default function IdleGuard() {
-  const lastActivity = useRef(Date.now());
-  const lastPing = useRef(Date.now());
+  const lastActivity = useRef(0);
+  const lastPing = useRef(0);
   const warningOpen = useRef(false);
   const ending = useRef(false);
   const stayRef = useRef<HTMLButtonElement>(null);
@@ -59,7 +59,9 @@ export default function IdleGuard() {
   }, [ping, record]);
 
   useEffect(() => {
-    record(Date.now());
+    const start = Date.now();
+    lastPing.current = start;
+    record(start);
 
     const onActivity = () => {
       if (warningOpen.current) return; // once warned, only the button counts

@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { formatINR } from "@/lib/format";
-import { daysUntil, dueLabel, dueTone } from "@/lib/bills";
+import { daysUntil, dueLabel, dueTone, todayIST } from "@/lib/bills";
 
 export default async function UpcomingBills({ householdId }: { householdId: string }) {
-  const horizon = new Date(Date.now() + 15 * 86400000);
+  // everything due up to 15 days from today (India date)
+  const horizon = new Date(Date.parse(`${todayIST()}T00:00:00Z`) + 15 * 86400000);
   const bills = await prisma.recurringBill.findMany({
     where: { householdId, active: true, nextDue: { lte: horizon } },
     orderBy: { nextDue: "asc" },

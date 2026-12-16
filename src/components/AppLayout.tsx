@@ -4,6 +4,7 @@ import { logoutAction } from "@/app/actions/auth";
 import IdleGuard from "./IdleGuard";
 import Logo from "./Logo";
 import NavLinks from "./NavLinks";
+import ThemeToggle from "./ThemeToggle";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const user = await requireUser();
@@ -27,7 +28,9 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           <NavLinks variant="sidebar" />
         </nav>
         <div className="border-t border-line pt-4">
-          <div className="flex items-center gap-3 px-2">
+          <p className="mb-1.5 px-2 text-xs text-muted">Theme</p>
+          <ThemeToggle />
+          <div className="mt-4 flex items-center gap-3 px-2">
             <span
               aria-hidden="true"
               className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-soft text-sm font-semibold text-brand"
@@ -52,14 +55,17 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         {/* Mobile top bar */}
         <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-line bg-surface/95 px-4 backdrop-blur lg:hidden">
           <Logo />
-          <form action={logoutAction}>
-            <button
-              className="flex h-9 w-9 items-center justify-center rounded-lg text-muted hover:bg-canvas hover:text-ink"
-              aria-label="Log out"
-            >
-              <LogOut size={18} aria-hidden="true" />
-            </button>
-          </form>
+          <div className="flex items-center gap-1">
+            <ThemeToggle compact />
+            <form action={logoutAction}>
+              <button
+                className="flex h-9 w-9 items-center justify-center rounded-lg text-muted hover:bg-canvas hover:text-ink"
+                aria-label="Log out"
+              >
+                <LogOut size={18} aria-hidden="true" />
+              </button>
+            </form>
+          </div>
         </header>
         <div className="pb-20 lg:pb-0">{children}</div>
       </div>
